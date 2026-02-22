@@ -1,0 +1,33 @@
+{
+  "name": "libclaw",
+  "version": "0.1.0",
+  "description": "Build your own personal AI assistant",
+  "keywords": [
+    "openclaw",
+    "ai",
+    "agent",
+    "claude",
+    "opencode",
+    "skills"
+  ],
+  "license": "ISC",
+  "author": "Ankur Oberoi <aoberoi@gmail.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/mod.d.ts",
+      "import": "./src/mod.ts"
+    }
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "README.md"
+  ],
+  "scripts": {
+    "prepublishOnly": "deno task typecheck && deno task build"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@aoberoi/libclaw",
+  "version": "0.1.0",
+  "exports": {
+    ".": "./src/mod.ts"
+  },
+  "imports": {
+    "@std/semver": "jsr:@std/semver@^1.0.0"
+  },
+  "tasks": {
+    "typecheck": "deno check src/mod.ts",
+    "build": "deno run -A npm:typescript@^5.5.0/bin/tsc",
+    "version": "deno run --allow-read --allow-write --allow-run scripts/version.ts"
+  },
+  "exclude": [
+    "dev-docs",
+    "dist",
+    "node_modules"
+  ]
+}
