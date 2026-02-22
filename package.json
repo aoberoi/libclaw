@@ -10,7 +10,7 @@
     "opencode",
     "skills"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Ankur Oberoi <aoberoi@gmail.com>",
   "type": "module",
   "engines": {
