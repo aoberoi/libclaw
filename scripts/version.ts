@@ -28,11 +28,19 @@ const pkg = JSON.parse(await Deno.readTextFile("package.json"));
 pkg.version = newVersion;
 await Deno.writeTextFile("package.json", JSON.stringify(pkg, null, 2) + "\n");
 
+// Sync to src/mod.ts
+const mod = await Deno.readTextFile("src/mod.ts");
+const updatedMod = mod.replace(
+  /^export const version = ".*";$/m,
+  `export const version = "${newVersion}";`,
+);
+await Deno.writeTextFile("src/mod.ts", updatedMod);
+
 // Git commit + tag
 const run = (cmd: string, args: string[]) =>
   new Deno.Command(cmd, { args, stdout: "inherit", stderr: "inherit" }).output();
 
-await run("git", ["add", "deno.json", "package.json"]);
+await run("git", ["add", "deno.json", "package.json", "src/mod.ts"]);
 await run("git", ["commit", "-m", `v${newVersion}`]);
 await run("git", ["tag", `v${newVersion}`]);
 

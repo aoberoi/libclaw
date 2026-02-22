@@ -11,11 +11,6 @@
   "workspace": {
     "dependencies": [
       "jsr:@std/semver@1"
-    ],
-    "packageJson": {
-      "dependencies": [
-        "npm:typescript@^5.5.0"
-      ]
-    }
+    ]
   }
 }
