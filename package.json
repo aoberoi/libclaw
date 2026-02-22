@@ -1,6 +1,6 @@
 {
   "name": "libclaw",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Build your own personal AI assistant",
   "keywords": [
     "openclaw",
@@ -10,7 +10,7 @@
     "opencode",
     "skills"
   ],
-  "license": "ISC",
+  "license": "UNLICENSED",
   "author": "Ankur Oberoi <aoberoi@gmail.com>",
   "type": "module",
   "engines": {
