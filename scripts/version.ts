@@ -10,6 +10,17 @@ if (!["patch", "minor", "major"].includes(releaseType)) {
   Deno.exit(1);
 }
 
+// Abort if there are uncommitted changes
+const gitStatus = await new Deno.Command("git", {
+  args: ["status", "--porcelain"],
+  stdout: "piped",
+  stderr: "inherit",
+}).output();
+if (new TextDecoder().decode(gitStatus.stdout).trim() !== "") {
+  console.error("Error: Uncommitted changes detected. Please commit or stash them before bumping the version.");
+  Deno.exit(1);
+}
+
 // Bump version
 const denoConfig = JSON.parse(await Deno.readTextFile("deno.json"));
 const bumped = increment(parse(denoConfig.version), releaseType);
